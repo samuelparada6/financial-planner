@@ -22,6 +22,15 @@ export default function App() {
     { description: 'Transportation', expense: 0 },
     { description: 'Entertainment', expense: 0 },
   ]);
+
+  // State for the expenses table, an array of objects to track each expense
+  const [expenses, setExpenses] = useState([
+    { id: Date.now(), description: '', category: '', price: 0 }
+  ]);
+
+  // A bank of categories to choose from
+  const categories = ['Groceries', 'Utilities', 'Rent', 'Transportation', 'Entertainment'];
+
   // State for the updated Budget
   const [budgetRows, setBudgetRows] = useState([
     { description: 'Groceries', expense: 0 },
@@ -177,13 +186,14 @@ export default function App() {
           )}
         </Stack>
         <ExpensesTable
-          expenses={expenseRows}
-          overBudget={overBudget}
-          total={expenseTotal}
-          handleExpenseChange={handleExpenseChange}
-          handleFocus={handleRowFocus}
-          handleBlur={handleRowBlur}
-          setExpenseRows={setExpenseRows}
+          expenses={expenses}
+          setExpenses={setExpenses}
+          categories={categories}
+          // overBudget={overBudget}
+          // total={expenseTotal}
+          // handleExpenseChange={handleExpenseChange}
+          // handleFocus={handleRowFocus}
+          // handleBlur={handleRowBlur}
         />
       </Stack>
       <Stack direction="row" spacing={2} justifyContent="right" sx={{ m: 1 }}>
