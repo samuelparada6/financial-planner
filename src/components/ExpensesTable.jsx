@@ -11,10 +11,12 @@ import {
   InputAdornment,
   Button,
 } from '@mui/material';
-import { Check } from '@mui/icons-material';
+import { Check, Clear } from '@mui/icons-material';
 
 // Displays the Expenses table with editable inputs
-export default function ExpensesTable({ expenses, setExpenses, categories }) {
+export default function ExpensesTable({ expenses, setExpenses, categories, handleExpenseChange }) {
+
+    const [activeRow, setActiveRow] = useState(null);
 
     const handleChange = (idx, field, value) => {
         const newExpenses = [...expenses];
@@ -44,14 +46,20 @@ export default function ExpensesTable({ expenses, setExpenses, categories }) {
                                     <OutlinedInput
                                         id="user-input"
                                         value={row.description}
-                                        onChange={(e) => handleChange(idx, "description", e.target.value)}
+                                        onChange={(e) => {
+                                            setActiveRow(idx);
+                                            handleChange(idx, "description", e.target.value);
+                                        }}
                                     />
                                 </TableCell>
                                 <TableCell>
                                     <OutlinedInput
                                         id="user-input"
                                         value={row.category}
-                                        onChange={(e) => handleChange(idx, "category", e.target.value)}
+                                        onChange={(e) => {
+                                            setActiveRow(idx);
+                                            handleChange(idx, "category", e.target.value);
+                                        }}
                                     />
                                 </TableCell>
                                 <TableCell align="right">
@@ -59,20 +67,40 @@ export default function ExpensesTable({ expenses, setExpenses, categories }) {
                                         id="user-input"
                                         startAdornment={<InputAdornment position="start">$</InputAdornment>}
                                         value={row.price}
-                                        // error={overBudget[idx]}
-                                        onChange={(e) => handleChange(idx, "price", e.target.value)}
+                                        onChange={(e) => {
+                                            setActiveRow(idx);
+                                            handleChange(idx, "price", e.target.value);
+                                        }}
                                         // onFocus={() => handleFocus(setExpenseRows, idx)}
                                         // onBlur={() => handleBlur(setExpenseRows,idx)}
                                     />
                                 </TableCell>
-                                <TableCell>
-                                    <Button
-                                        variant="outlined"
-                                        size="small"
-                                        startIcon={<Check />}
-                                        // onClick={addExpense}
-                                    />
-                                </TableCell>
+                                {activeRow === idx && (
+                                    <TableRow>
+                                    <TableCell>
+                                        <Button
+                                            variant="outlined"
+                                            size="small"
+                                            startIcon={<Check />}
+                                            onClick={() => {
+                                                setActiveRow(null);
+                                                setExpenses(prev => [...prev, { id: Date.now(), description: '', category: '', price: '' }]);
+                                                handleExpenseChange();
+                                            }}
+                                        />
+                                    </TableCell>
+                                    <TableCell>
+                                        <Button
+                                            variant="outlined"
+                                            size="small"
+                                            startIcon={<Clear />}
+                                            onClick={() => {
+                                                setActiveRow(null);
+                                            }}
+                                        />
+                                    </TableCell>
+                                    </TableRow>
+                                )}
                         </TableRow>
                         ))}
                     <TableRow>

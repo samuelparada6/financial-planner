@@ -128,18 +128,15 @@ export default function App() {
   };
 
   // Updates the expense value for a specific category by index
-  function handleExpenseChange(idx, e) {
-    const newExpenses = [...expenseRows];
-    newExpenses[idx] = { ...newExpenses[idx], expense: e.target.value };
-    setExpenseRows(newExpenses);
+  function handleExpenseChange() {
+    console.log("The expenses: ", expenses);
 
     // Calculates the total from the updated expenses and formats with commas
-    const total = newExpenses.reduce((acc, curr) => {
-      // Handles removal of commas before parsing and calculating total
-      const cleaned = typeof curr.expense === "string" ? curr.expense.replace(/,/g, "") : curr.expense;
-      const num = parseFloat(cleaned);
-      return !isNaN(num) ? acc + num : acc;
+    const total = expenses.reduce((acc, curr) => {
+      // Calculates total, quits if invalid number
+      return !isNaN(curr.price) ? acc + curr.price : acc;
     }, 0);
+    console.log("Total: ", total);
     setExpenseTotal(total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   } 
 
@@ -191,7 +188,7 @@ export default function App() {
           categories={categories}
           // overBudget={overBudget}
           // total={expenseTotal}
-          // handleExpenseChange={handleExpenseChange}
+          handleExpenseChange={handleExpenseChange}
           // handleFocus={handleRowFocus}
           // handleBlur={handleRowBlur}
         />
