@@ -14,7 +14,7 @@ import {
 import { Check, Clear } from '@mui/icons-material';
 
 // Displays the Expenses table with editable inputs
-export default function ExpensesTable({ expenses, setExpenses, categories, handleExpenseChange }) {
+export default function ExpensesTable({ expenses, setExpenses, categories, handleExpenseChange, total }) {
 
     const [activeRow, setActiveRow] = useState(null);
 
@@ -104,8 +104,8 @@ export default function ExpensesTable({ expenses, setExpenses, categories, handl
                         </TableRow>
                         ))}
                     <TableRow>
-                        <TableCell />
-                        {/* <TableCell align="right">Total: ${total}</TableCell> */}
+                        <TableCell colSpan={2} />
+                        <TableCell align="right">Total: ${total}</TableCell>
                     </TableRow>
                     </TableBody>
                 </Table>

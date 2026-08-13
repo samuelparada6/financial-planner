@@ -189,6 +189,7 @@ export default function App() {
           // overBudget={overBudget}
           // total={expenseTotal}
           handleExpenseChange={handleExpenseChange}
+          total={expenseTotal}
           // handleFocus={handleRowFocus}
           // handleBlur={handleRowBlur}
         />
